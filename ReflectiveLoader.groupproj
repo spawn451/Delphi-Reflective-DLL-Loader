@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{1E493C5A-C6F8-4664-A255-58088325B380}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="RunRemoteDll\RunRemoteDll.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="TestDll\TestDll.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="RunRemoteDll">
+        <MSBuild Projects="RunRemoteDll\RunRemoteDll.dproj"/>
+    </Target>
+    <Target Name="RunRemoteDll:Clean">
+        <MSBuild Projects="RunRemoteDll\RunRemoteDll.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RunRemoteDll:Make">
+        <MSBuild Projects="RunRemoteDll\RunRemoteDll.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="TestDll">
+        <MSBuild Projects="TestDll\TestDll.dproj"/>
+    </Target>
+    <Target Name="TestDll:Clean">
+        <MSBuild Projects="TestDll\TestDll.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TestDll:Make">
+        <MSBuild Projects="TestDll\TestDll.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="RunRemoteDll;TestDll"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="RunRemoteDll:Clean;TestDll:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="RunRemoteDll:Make;TestDll:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
